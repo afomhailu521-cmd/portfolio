@@ -1,69 +1,21 @@
+const themeInputs = document.querySelectorAll("#dark");
 
-const typingText = document.querySelector(".typing-text");
-
-const roles = [
-    "Software Engineering Student",
-    "Aspiring Software Developer",
-    "Future Full Stack Developer",
-    "Technology Enthusiast"
-];
-
-let roleIndex = 0;
-let charIndex = 0;
-let deleting = false;
-
-function typeEffect() {
-    const currentRole = roles[roleIndex];
-
-    typingText.textContent = currentRole.substring(0, charIndex);
-
-    if (!deleting && charIndex < currentRole.length) {
-        charIndex++;
-        setTimeout(typeEffect, 100);
-    } else if (!deleting) {
-        deleting = true;
-        setTimeout(typeEffect, 1200);
-    } else if (charIndex > 0) {
-        charIndex--;
-        setTimeout(typeEffect, 50);
-    } else {
-        deleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        setTimeout(typeEffect, 300);
-    }
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.body.dataset.theme = theme;
+  themeInputs.forEach((input) => {
+    input.checked = isDark;
+  });
 }
 
-if (typingText) {
-    typeEffect();
-}
-// Mobile Navigation
+const savedTheme = localStorage.getItem("portfolio-theme");
+const preferredTheme = savedTheme || "light";
+applyTheme(preferredTheme);
 
-let menu = document.getElementById("menu-toggle");
-let navbar = document.getElementById("navbar");
-
-menu.onclick = function() {
-    navbar.classList.toggle("active");
-};
-
-// Back to Top Button
-
-let topButton = document.getElementById("backtotop");
-
-window.onscroll = function() {
-
-    if (window.scrollY > 300) {
-        topButton.style.display = "block";
-    } else {
-        topButton.style.display = "none";
-    }
-
-};
-
-// Scroll to top
-
-topButton.onclick = function() {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-};
+themeInputs.forEach((input) => {
+  input.addEventListener("change", () => {
+    const theme = input.checked ? "dark" : "light";
+    applyTheme(theme);
+    localStorage.setItem("portfolio-theme", theme);
+  });
+});
